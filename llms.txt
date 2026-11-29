@@ -15,3 +15,13 @@ Os autores originais não endossam este aplicativo. Os espectros foram reamostra
 
 ## Aviso
 Ferramenta de pesquisa: biblioteca não calibrada para aparelho real; não use para decisões de segurança ou conformidade. Ferramenta visual/interativa: o texto da página descreve o que ela faz; os resultados dependem de uso no navegador.
+
+<!-- relacionados:inicio -->
+## Relacionados
+
+- [Fontes de dados industriais](https://projetoindustrial.github.io/fontes-industriais/): fontes abertas por tema, com licença
+- [Bancada Industrial (UMI)](https://projetoindustrial.github.io/umi/): ferramentas técnicas, bases de dados e normas
+- [Manutenção preditiva](https://projetoindustrial.github.io/manutencao/): fontes de dados de manutenção e confiabilidade
+
+Índice geral: [Projeto Industrial](https://projetoindustrial.github.io/)
+<!-- relacionados:fim -->
