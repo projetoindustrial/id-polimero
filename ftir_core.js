@@ -2,7 +2,7 @@
  * Referência numérica: ftir_sim (Python). UMD: window.FtirCore no navegador, module.exports no Node. */
 (function (root, factory) { if (typeof module === "object" && module.exports) module.exports = factory(); else root.FtirCore = factory(); })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  const GRID_N = 1676, GRID_LO = 650.0, GRID_STEP = 2.0, ATR_REF = 1000.0;
+  const GRID_N = 1676, GRID_LO = 650.0, GRID_STEP = 2.0, ATR_REF = 1000.0, MASK_HI = 800.0;
 
   function defaultCfg() { return { n_fft: 16384, neg_points: 256, laser_wn: 15798.0, apod: "happ-genzel", zpd_search: 16, floor: 0.02 }; }
 
@@ -101,8 +101,16 @@
     const c = fit(yy); for (let i = 0; i < n; i++) y[i] -= pv(c, xs[i]);
     const t = smoothEdge(y, derivWidth), d = new Float64Array(n);
     for (let i = 0; i < n; i++) d[i] = i === 0 ? (t[1] - t[0]) / GRID_STEP : i === n - 1 ? (t[n - 1] - t[n - 2]) / GRID_STEP : (t[i + 1] - t[i - 1]) / (2 * GRID_STEP);
-    let m = 0; for (let i = 0; i < n; i++) m += d[i]; m /= n; let nr = 0; for (let i = 0; i < n; i++) { d[i] -= m; nr += d[i] * d[i]; } nr = Math.sqrt(nr);
-    if (nr > 0) for (let i = 0; i < n; i++) d[i] /= nr; return d;
+    return maskAndNormalize(d, MASK_HI);
+  }
+  /* A biblioteca positiva (PE, PET, PLA, PP, PS) tem 0% de energia abaixo de 800 cm-1, enquanto as negativas (ABS, SAN, EVA...) têm 50-60%.
+     Sem mascarar essa faixa na amostra, a energia espúria < 800 (base, ruído do detector) puxa a correlação para as negativas e o PS nunca é reconhecido.
+     Média e norma passam a ser calculadas só sobre a faixa >= hi; abaixo dela o vetor é zerado. hi = 0 desliga a máscara. */
+  function maskAndNormalize(d, hi) {
+    const n = d.length, k0 = hi > GRID_LO ? Math.min(n, Math.ceil((hi - GRID_LO) / GRID_STEP)) : 0, o = new Float64Array(n);
+    let m = 0; for (let i = k0; i < n; i++) m += d[i]; m /= (n - k0);
+    let nr = 0; for (let i = k0; i < n; i++) { o[i] = d[i] - m; nr += o[i] * o[i]; } nr = Math.sqrt(nr);
+    if (nr > 0) for (let i = k0; i < n; i++) o[i] /= nr; return o;
   }
 
   function lineNoise(cfg, A) {
@@ -139,5 +147,5 @@
     const y = preprocess(cfg, A, !!opts.atr, 9), res = identify(lib, y, thr, opts.margin == null ? 0.15 : opts.margin);
     return Object.assign(res, { sigma_line: sigma, threshold: thr, A, nu: Float64Array.from(A, (_, k) => wn(cfg, k)), y, cfg });
   }
-  return { GRID_N, GRID_LO, GRID_STEP, defaultCfg, parseInterferogramCSV, singleBeam, absorbance, preprocess, lineNoise, adaptiveThreshold, loadLibrary, identify, run };
+  return { GRID_N, GRID_LO, GRID_STEP, MASK_HI, maskAndNormalize, defaultCfg, parseInterferogramCSV, singleBeam, absorbance, preprocess, lineNoise, adaptiveThreshold, loadLibrary, identify, run };
 });
