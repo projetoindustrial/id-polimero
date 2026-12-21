@@ -19,4 +19,9 @@ ok(comMascara.label === "PS", `com máscara o PS é reconhecido (r1=${comMascara
 const d = path.join(__dirname, "..", "demo") + "/", rd = (f) => fs.readFileSync(d + f, "utf8");
 ok(F.run(rd("pet.sample.csv"), rd("pet.bg.csv"), rd("pet.bg2.csv"), lib, {}).label === "PET", "demo PET -> PET");
 ok(F.run(rd("fibra_poliamida.sample.csv"), rd("fibra_poliamida.bg.csv"), rd("fibra_poliamida.bg2.csv"), lib, { atr: true }).label === "DESCONHECIDO", "demo fibra de poliamida (classe negativa) -> DESCONHECIDO");
+// 4) Veto de nitrila (limite provisório): PS com pico em 2240 cm-1 não recebe rótulo
+const nit = vec("PS"); nit[(2240 - F.GRID_LO) / F.GRID_STEP] = 0.05;
+const vetado = F.identify(lib, nit, 0.30, 0.15);
+ok(vetado.veto_nitrila && vetado.label === "DESCONHECIDO", "PS com banda de nitrila -> DESCONHECIDO");
+ok(!F.identify(lib, vec("PS"), 0.30, 0.15).veto_nitrila, "PS sem nitrila não é vetado");
 process.exit(falhas ? 1 : 0);
