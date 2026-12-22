@@ -6,7 +6,7 @@ Gerado em 18/12/2026 a partir do conteúdo do repositório (varredura automátic
 
 ## Biblioteca de espectros (`lib.json`)
 
-A biblioteca embutida (51 espectros de referência) deriva de dados abertos de terceiros. Os espectros foram reamostrados, corrigidos (ATR) e derivados pelo projeto. Os autores originais não endossam este aplicativo. Atribuição obrigatória:
+A biblioteca embutida (52 espectros de referência) deriva de dados abertos de terceiros. Os espectros foram reamostrados, corrigidos (ATR) e derivados pelo projeto. Os autores originais não endossam este aplicativo. Atribuição obrigatória:
 
 | Fonte | Licença | Referência |
 |---|---|---|
