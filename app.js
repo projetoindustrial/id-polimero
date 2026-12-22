@@ -10,7 +10,7 @@
   const status = (t) => { $("status").textContent = t; };
   const friendly = (n) => { let m; if ((m = /^out_([A-Za-z0-9]+)_\d+$/.exec(n))) return m[1] + " (outro polímero)"; if ((m = /^neg_\d+_(.+)$/.exec(n))) return m[1] + " (fibra têxtil)"; return n; };
 
-  fetch("lib.json").then((r) => r.json()).then((j) => { lib = FtirCore.loadLibrary(j); status(`Biblioteca: ${lib.n} entradas (${lib.names.filter((n) => !/^(neg_|out_)/.test(n)).join(", ")} + classes de rejeição).`); })
+  fetch("lib.json").then((r) => r.json()).then((j) => { lib = FtirCore.loadLibrary(j); status(`Biblioteca: ${lib.n} entradas (${[...new Set(lib.names.filter((n) => !/^(neg_|out_)/.test(n)))].join(", ")} + classes de rejeição).`); })
     .catch((e) => status("Erro ao carregar a biblioteca: " + e.message));
 
   const readFile = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsText(f); });
