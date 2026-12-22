@@ -140,7 +140,9 @@
     for (let i = 0; i < lib.n; i++) { let s = 0; const o = i * lib.g; for (let k = 0; k < lib.g; k++) s += lib.vec[o + k] * y[k]; r[i] = s; }
     const order = Array.from(r.keys()).sort((a, b) => r[b] - r[a]), ranking = order.map((i) => [lib.names[i], r[i]]);
     const pos = ranking.filter((x) => !isNeg(x[0])); if (pos.length < 2) throw new Error("precisa de 2 classes positivas");
-    const r1 = pos[0][1], r2 = pos[1][1], veto = nitrila(y),
+    /* margem contra a melhor entrada de OUTRA classe: PVC tem 2 espectros e nao compete consigo mesmo */
+    const outra = pos.find((x) => x[0] !== pos[0][0]);
+    const r1 = pos[0][1], r2 = outra ? outra[1] : -1, veto = nitrila(y),
       ok = !veto && !isNeg(ranking[0][0]) && r1 >= thr && r1 - r2 >= margin;
     return { label: ok ? pos[0][0] : "DESCONHECIDO", r1, r2_pos: r2, ranking, veto_nitrila: veto };
   }

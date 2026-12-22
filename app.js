@@ -10,7 +10,7 @@
   const status = (t) => { $("status").textContent = t; };
   const friendly = (n) => { let m; if ((m = /^out_([A-Za-z0-9]+)_\d+$/.exec(n))) return m[1] + " (outro polímero)"; if ((m = /^neg_\d+_(.+)$/.exec(n))) return m[1] + " (fibra têxtil)"; return n; };
 
-  fetch("lib.json").then((r) => r.json()).then((j) => { lib = FtirCore.loadLibrary(j); status(`Biblioteca: ${lib.n} entradas (${lib.names.filter((n) => !/^(neg_|out_)/.test(n)).join(", ")} + classes de rejeição).`); })
+  fetch("lib.json").then((r) => r.json()).then((j) => { lib = FtirCore.loadLibrary(j); status(`Biblioteca: ${lib.n} entradas (${[...new Set(lib.names.filter((n) => !/^(neg_|out_)/.test(n)))].join(", ")} + classes de rejeição).`); })
     .catch((e) => status("Erro ao carregar a biblioteca: " + e.message));
 
   const readFile = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsText(f); });
@@ -51,7 +51,7 @@
     const p = document.createElement("div"), noise = res.sigma_line == null ? "limiar fixo (sem 2º background)" : `ruído da linha ${res.sigma_line.toExponential(2)}`;
     p.innerHTML = `<small>r1 = ${res.r1.toFixed(3)} · limiar = ${res.threshold.toFixed(3)} (${noise}) · margem p/ 2ª positiva = ${(res.r1 - res.r2_pos).toFixed(3)} (mín. 0,15)</small>`; o.appendChild(p);
     if (known) { const m = document.createElement("div"); m.className = "aviso"; m.style.paddingLeft = "8px"; m.textContent = "⚠ Este app não detecta mistura: o rótulo não garante amostra pura. Outro polímero, inclusive PVC, pode estar presente."; o.appendChild(m); }
-    if (!known) { const n = document.createElement("div"); n.textContent = `Mais próximo: ${friendly(res.ranking[0][0])} (r = ${res.ranking[0][1].toFixed(3)}), ${res.veto_nitrila ? "mas há sinal na banda de nitrila (2220–2260 cm⁻¹), que PE, PET, PLA, PP e PS não têm: rótulo recusado (critério provisório)" : "abaixo do critério de aceitação"}.`; o.appendChild(n); }
+    if (!known) { const n = document.createElement("div"); n.textContent = `Mais próximo: ${friendly(res.ranking[0][0])} (r = ${res.ranking[0][1].toFixed(3)}), ${res.veto_nitrila ? "mas há sinal na banda de nitrila (2220–2260 cm⁻¹), que PE, PET, PLA, PP, PS e PVC não têm: rótulo recusado (critério provisório)" : "abaixo do critério de aceitação"}.`; o.appendChild(n); }
     const t = document.createElement("table"), hr = t.insertRow(); hr.insertCell().textContent = "Entrada"; hr.insertCell().textContent = "r"; top.forEach(([n, r]) => { const tr = t.insertRow(); tr.insertCell().textContent = friendly(n); tr.insertCell().textContent = r.toFixed(3); }); o.appendChild(t);
     plot(res, o);
     const cx = conexao(), b = document.createElement("button"); b.textContent = "Buscar na biblioteca curada online (FTIR)"; b.disabled = !cx;

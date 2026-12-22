@@ -1,0 +1,14 @@
+const assert = require("assert"), fs = require("fs"), path = require("path");
+const C = require("../ftir_core.js");
+const json = JSON.parse(fs.readFileSync(path.join(__dirname, "../lib.json"), "utf8"));
+const lib = C.loadLibrary(json), g = lib.g;
+const vec = (i) => lib.vec.slice(i * g, (i + 1) * g);
+const idx = (n) => json.names.reduce((a, x, i) => (x === n ? a.concat(i) : a), []);
+const corr = (a, b) => { let s = 0, x = 0, y = 0; const ma = a.reduce((t, v) => t + v, 0) / g, mb = b.reduce((t, v) => t + v, 0) / g;
+  for (let k = 0; k < g; k++) { const p = a[k] - ma, q = b[k] - mb; s += p * q; x += p * p; y += q * q; } return s / Math.sqrt(x * y); };
+assert.strictEqual(json.names.length, 52);
+assert.strictEqual(idx("PVC").length, 2);
+for (const i of idx("PVC")) assert.strictEqual(C.identify(lib, vec(i), 0.30, 0.15).label, "PVC");
+for (const n of ["PE", "PET", "PLA", "PP", "PS"]) for (const i of idx(n)) assert.strictEqual(C.identify(lib, vec(i), 0.30, 0.15).label, n);
+for (const n of ["out_ABS_1", "out_ABS_3", "out_SAN_1"]) assert(corr(vec(idx(n)[0]), vec(idx("out_ABS_2")[0])) > 0.9, n);
+console.log("biblioteca: ok");
