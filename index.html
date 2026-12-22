@@ -75,13 +75,14 @@
   </section>
   <div id="out" class="card" hidden aria-live="polite"></div>
   <p><small id="status" role="status">Carregando biblioteca…</small></p>
-  <p class="card aviso"><small>Ferramenta de pesquisa. A biblioteca tem 51 espectros de referência: 5 polímeros (PE, PET, PLA, PP, PS) e 46 de rejeição. Ela não foi calibrada para um aparelho real nem testada em celular. “Desconhecido” significa fora da biblioteca, não ausência de polímero. Não use para decisões de segurança ou conformidade.</small></p>
+  <p class="card aviso"><small>Ferramenta de pesquisa. A biblioteca tem 52 espectros de referência: 6 polímeros (PE, PET, PLA, PP, PS, PVC) e 45 de rejeição. Ela não foi calibrada para um aparelho real nem testada em celular. “Desconhecido” significa fora da biblioteca, não ausência de polímero. PVC entrou com dois espectros de referência; PVC plastificado ou com carga pode variar e sair como desconhecido. Não use para decisões de segurança ou conformidade.</small></p>
   <details id="cfgonline"><summary>Busca online (opcional)</summary>
   <p>Consulta uma biblioteca maior (FTIR 10.610, Raman 2.337, NIR 570 espectros) no seu Worker da Cloudflare. Só o vetor pré-processado e a técnica saem do aparelho; a amostra bruta não. URL e token ficam guardados <b>apenas neste aparelho</b>: não use em aparelho compartilhado.</p>
   <label for="cfgurl">URL do Worker (https)</label><input id="cfgurl" type="url" autocomplete="off" placeholder="https://ftir-curada.SUA-CONTA.workers.dev" style="width:100%">
   <label for="cfgtoken">Token (não é exibido depois de salvo)</label><input id="cfgtoken" type="password" autocomplete="off" style="width:100%">
   <div><button id="cfgsalvar">Salvar</button><button id="cfgtestar">Testar</button><button id="cfgesquecer">Esquecer</button></div>
   <small id="cfgstatus">Não configurado.</small></details>
+  <p><small>Relacionado: <a href="../recipol/">RECIPOL — roteamento de resíduos poliméricos</a>: dataset de evidências e método para decidir o destino do lote depois de identificar o item. Identificação de item não é composição de lote.</small></p>
   <details><summary>Créditos e licenças</summary>
   <p>A biblioteca embutida (<code>lib.json</code>) é derivada de dados abertos e, por conter material CC BY-SA, é distribuída em CC BY-SA 4.0. Atribuição obrigatória:</p>
   <ul>
