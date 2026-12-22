@@ -129,13 +129,20 @@
     return { names: json.names, g, vec: f, n };
   }
   const isNeg = (nm) => nm.startsWith("neg_") || nm.startsWith("out_");
+  /* Veto: C≡N (2220-2260 cm-1) não existe em PE, PET, PLA, PP, PS. Limite provisório, ajustado só na biblioteca. */
+  const NITRILA_LIM = 1.5e-2;
+  function nitrila(y) {
+    for (let k = (2220 - GRID_LO) / GRID_STEP; k <= (2260 - GRID_LO) / GRID_STEP; k++) if (Math.abs(y[k]) > NITRILA_LIM) return true;
+    return false;
+  }
   function identify(lib, y, thr, margin) {                  /* regra G0 (ver ftir_sim.decide) */
     const r = new Float64Array(lib.n);
     for (let i = 0; i < lib.n; i++) { let s = 0; const o = i * lib.g; for (let k = 0; k < lib.g; k++) s += lib.vec[o + k] * y[k]; r[i] = s; }
     const order = Array.from(r.keys()).sort((a, b) => r[b] - r[a]), ranking = order.map((i) => [lib.names[i], r[i]]);
     const pos = ranking.filter((x) => !isNeg(x[0])); if (pos.length < 2) throw new Error("precisa de 2 classes positivas");
-    const r1 = pos[0][1], r2 = pos[1][1], ok = !isNeg(ranking[0][0]) && r1 >= thr && r1 - r2 >= margin;
-    return { label: ok ? pos[0][0] : "DESCONHECIDO", r1, r2_pos: r2, ranking };
+    const r1 = pos[0][1], r2 = pos[1][1], veto = nitrila(y),
+      ok = !veto && !isNeg(ranking[0][0]) && r1 >= thr && r1 - r2 >= margin;
+    return { label: ok ? pos[0][0] : "DESCONHECIDO", r1, r2_pos: r2, ranking, veto_nitrila: veto };
   }
 
   /* cadeia completa: 3 CSVs (amostra, background, 2º background) -> resultado */
