@@ -7,7 +7,7 @@
   const store = (() => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch (e) { return null; } })();
   const conexao = () => (store && typeof Online !== "undefined" ? Online.carregar(store) : null);
   const net = (u, i) => fetch(u, i);
-  const status = (t) => { $("status").textContent = t; };
+  const status = (t) => { const s = $("status"); s.textContent = t; const erro = /^Escolha /.test(t); s.style.fontWeight = erro ? "700" : ""; s.style.fontSize = erro ? "1rem" : ""; if (erro) s.scrollIntoView({ block: "nearest" }); };
   const friendly = (n) => { let m; if ((m = /^out_([A-Za-z0-9]+)_\d+$/.exec(n))) return m[1] + " (outro polímero)"; if ((m = /^neg_\d+_(.+)$/.exec(n))) return m[1] + " (fibra têxtil)"; return n; };
 
   fetch("lib.json").then((r) => r.json()).then((j) => { lib = FtirCore.loadLibrary(j); status(`Biblioteca: ${lib.n} entradas (${[...new Set(lib.names.filter((n) => !/^(neg_|out_)/.test(n)))].join(", ")} + classes de rejeição).`); })
