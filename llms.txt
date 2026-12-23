@@ -14,6 +14,7 @@ A biblioteca embutida (`lib.json`) tem 52 espectros de referência. Biblioteca: 
 Os autores originais não endossam este aplicativo. Os espectros foram reamostrados, corrigidos (ATR) e derivados pelo projeto. Créditos completos na própria página.
 
 ## Aviso
+Limites conhecidos (testes externos, poucas amostras): PS pode sair como PVC ou Desconhecido; poliimida (PI) pode sair como PET; PVC tem referências de uma única origem; o app não detecta mistura.
 Ferramenta de pesquisa: biblioteca não calibrada para aparelho real; não use para decisões de segurança ou conformidade. Ferramenta visual/interativa: o texto da página descreve o que ela faz; os resultados dependem de uso no navegador.
 
 <!-- relacionados:inicio -->
