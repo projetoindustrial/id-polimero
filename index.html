@@ -26,7 +26,7 @@
   .big { font-size:1.6rem; font-weight:700; } .ok { color:var(--ok); } .bad { color:var(--warn); }
   table { width:100%; border-collapse:collapse; font-size:.9rem; } td { padding:2px 4px; } td:last-child { text-align:right; }
   canvas { display:block; width:100%; height:180px; background:var(--bg); border-radius:6px; }
-  .tabs { display:flex; gap:8px; margin:8px 0; } .tabs button { margin:0; flex:1; background:var(--card); color:var(--fg); } .tabs button[aria-selected=true] { background:var(--ac); color:var(--bg); }
+  .tabs { display:flex; gap:8px; margin:8px 0; } .tabs button { min-width:0; padding:12px 6px; margin:0; flex:1; background:var(--card); color:var(--fg); } .tabs button[aria-selected=true] { background:var(--ac); color:var(--bg); }
   .aviso { border-left:4px solid var(--warn); } details { margin-top:14px; font-size:.85rem; color:var(--mut); } summary { cursor:pointer; }
   th { text-align:left; font-weight:600; color:var(--mut); } th:last-child { text-align:right; }
   small { color:var(--mut); }
@@ -75,7 +75,7 @@
   </section>
   <div id="out" class="card" hidden aria-live="polite"></div>
   <p><small id="status" role="status">Carregando biblioteca…</small></p>
-  <p class="card aviso"><small>Ferramenta de pesquisa. A biblioteca tem 52 espectros de referência: 6 polímeros (PE, PET, PLA, PP, PS, PVC) e 45 de rejeição. Ela não foi calibrada para um aparelho real nem testada em celular. “Desconhecido” significa fora da biblioteca, não ausência de polímero. Não use para decisões de segurança ou conformidade.</small></p>
+  <p class="card aviso"><small>Ferramenta de pesquisa. A biblioteca tem 52 espectros de referência: 7 de 6 polímeros (PE, PET, PLA, PP, PS e dois de PVC) e 45 de rejeição. Ela não foi calibrada para um aparelho real nem testada em celular. “Desconhecido” significa fora da biblioteca, não ausência de polímero. Não use para decisões de segurança ou conformidade.</small></p>
   <p class="card aviso"><small><b>Limites conhecidos</b> (avaliação com dados externos, poucas amostras): em 5 espectros de PS de 3 µm de uma fonte, nenhum saiu como PS; 3 saíram como Desconhecido e 2 como PVC (causa: as referências de PVC; contaminação das amostras é hipótese não confirmada). Em outra base, poliimida (PI) sai como PET. Há referências de PVC de uma única origem, sem validação para PVC plastificado. O app não detecta mistura.</small></p>
   <details id="cfgonline"><summary>Busca online (opcional)</summary>
   <p>Consulta uma biblioteca maior (FTIR 10.610, Raman 2.337, NIR 570 espectros) no seu Worker da Cloudflare. Só o vetor pré-processado e a técnica saem do aparelho; a amostra bruta não. URL e token ficam guardados <b>apenas neste aparelho</b>: não use em aparelho compartilhado.</p>
